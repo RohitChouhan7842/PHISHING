@@ -1,0 +1,69 @@
+                                                                                                                                         Report on the phishing on the email
+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+>>This is the example of the email 
+
+Subject: "Your PayPal account has been limited – Immediate action required"
+From: support@paypalsecurity.com
+Body:
+Dear Customer,
+We noticed suspicious activity on your account. To protect your funds, we’ve temporarily limited access.
+Please verify your identity immediately by clicking the link below:
+https://www.paypal.com/signin . Now
+Failure to act within 24 hours will result in permanent suspension.
+Thank you,
+PayPal Security Team
+---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+>>Examing the email:
+
+Here,
+>>Sender’s Email Address:
+Displays "support@legitcompany.com" but actual address is "service@randomdomain.net" (spoofed).
+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+>>Email Headers:
+Discrepancies: "Return-Path" differs from "From" field. Header analyzer shows originating IP from a high-risk country.
+---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+>>Suspicious Links/Attachments:
+Link text says "Verify Account" but leads to http://fake-login.com (mismatched URL).
+No attachment in this example (common variants may include malicious PDFs/ZIPs).
+---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+>>Urgent/Threatening Language:
+Phrases like "Urgent," "immediate suspension," and "24 hours" pressure the victim.
+---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+>>Mismatched URLs:
+Hovering reveals a non-legitimate domain (fake-login.com) vs. the claimed company’s official domain.
+---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+>> Spelling or Grammar Errors
+ “Dear Customer” is generic; PayPal usually addresses users by name.
+---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+>> By using the online header tool :
+
+                                                                                                           Status  
+
+ DMARC Compliant (No DMARC Record Found)                                  DETECTED 
+ SPF Alignment (Failed)                                                                      DETECTED  
+ SPF Authenticated (Failed)                                                                DETECTED
+ DKIM Alignment (Failed)                                                                    DETECTED
+DKIM Authenticated (Failed)                                                               DETECTED
+
+These are the reason for these
+
+1. DMARC Compliant :
+It  means the sender’s domain has no DMARC policy published in its DNS records. This makes it easier for attackers to spoof the domain.
+
+2.SPF Alignment:
+It means the "From" domain matches the domain used in SPF authentication. If misaligned, the email may be spoofed.
+
+3. SPF Authenticated:
+Indicates the sender’s IP address is not listed in the domain’s SPF record.
+
+4.DKIM Alignment:
+It checks if the "From" domain matches the domain in the DKIM signature 
+
+5. DKIM Authenticated:
+The email’s DKIM signature is invalid or missing. 
+
+                                                                                                     Phishing Email Analysis Report
+---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+ Recommendation: Do NOT click any links or download attachments. Report the email to Amazon Pay's fraud
+ team and delete it immediately
